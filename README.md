@@ -1,3 +1,10 @@
+
+## Author
+
+**Designed and developed by:** Memory Mukonda
+
+Website development, design and implementation.
+
 # The Daily Assist
 
 **Everyday support. Thoughtfully delivered.**
