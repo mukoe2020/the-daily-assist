@@ -1,0 +1,311 @@
+.contact-page {
+  --charcoal: #28372d;
+  --sage: #657b65;
+  --terracotta: #c47b5a;
+  --taupe: #b7a58a;
+  --ivory: #f3f0e8;
+  flex: 1;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+.contact-page *,
+.contact-page *::before {
+  box-sizing: border-box;
+}
+
+.cp-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.cp-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-page h2,
+.contact-page h3,
+.cp-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.contact-page h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.cp-kicker,
+.cp-label {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.cp-kicker {
+  letter-spacing: 0.12em;
+}
+
+.cp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-list li {
+  display: flex;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid #b7a58a66;
+}
+
+.cp-list div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cp-list a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cp-icon {
+  display: grid;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff9;
+}
+
+.cp-icon svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-quote {
+  margin: 20px 0 0;
+  padding: 26px;
+  border-radius: 12px;
+  background: var(--sage);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.cp-form {
+  padding: 36px;
+  border-radius: 22px;
+  background: #fffaf3;
+  box-shadow: 0 12px 32px #28372d14;
+}
+
+.cp-curve {
+  display: block;
+  width: 144px;
+  height: 12px;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.cp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cp-form label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.cp-form input,
+.cp-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 15px;
+  border: 1px solid var(--taupe);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.cp-field {
+  position: relative;
+  display: block;
+}
+
+.cp-field input {
+  padding-right: 46px;
+}
+
+.cp-glyph {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-field .cp-glyph {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--charcoal);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.cp-form textarea {
+  resize: vertical;
+}
+
+.cp-message textarea {
+  min-height: 120px;
+}
+
+.cp-form .cp-message {
+  padding: 12px 15px;
+  border: 1px solid var(--taupe);
+  border-radius: 8px;
+  background: var(--ivory);
+  font-weight: 500;
+}
+
+.cp-form .cp-message textarea {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cp-send {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.cp-send button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px #c47b5a44;
+}
+
+.cp-send button .cp-glyph {
+  color: currentColor;
+}
+
+.cp-privacy {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cp-privacy .cp-glyph {
+  width: 17px;
+  height: 17px;
+  color: var(--sage);
+}
+
+.contact-page .cp-form h2 {
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+}
+
+.contact-page .cp-form .cp-curve {
+  margin: 2px 0 0;
+}
+
+.cp-form h2 + .cp-curve + p {
+  margin: 14px 0 0;
+}
+
+.cp-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.cp-cards article {
+  padding: 20px 28px;
+  border: 1px solid #b7a58a44;
+  border-radius: 16px;
+  background: #fffaf3;
+  text-align: center;
+}
+
+.cp-cards .cp-icon {
+  margin: 0 auto;
+  background: #65806533;
+}
+
+.cp-cards h3 {
+  margin: 14px 0 6px;
+  font-size: 1.4rem;
+}
+
+.cp-cards p::after {
+  display: block;
+  width: 56px;
+  margin: 12px auto 0;
+  border-top: 2px solid var(--terracotta);
+  content: "";
+}
+
+.contact-page :is(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .cp-grid,
+  .cp-cards,
+  .cp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-grid {
+    gap: 32px;
+  }
+
+  .cp-form {
+    padding: 24px;
+  }
+}

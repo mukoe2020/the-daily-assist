@@ -1,0 +1,132 @@
+.contact-hero {
+  --charcoal: #28372d;
+  --sage: #657b65;
+  --terracotta: #c47b5a;
+  --taupe: #b7a58a;
+  --ivory: #f3f0e8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: min(620px, 90vh);
+  min-height: 600px;
+  background: var(--sage);
+  color: #fff;
+}
+
+.contact-hero__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -2;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, var(--sage) 32%, transparent 62%);
+}
+
+.contact-hero__content {
+  max-width: 560px;
+  margin-left: 7.5%;
+  padding: 56px 0 130px;
+}
+
+.contact-hero__sprig {
+  display: block;
+  width: 52px;
+  margin-left: 80px;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2;
+}
+
+.contact-hero h1 {
+  margin: 16px 0 0;
+  color: var(--ivory);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.75rem;
+  font-weight: 500;
+  line-height: 0.98;
+}
+
+.contact-hero__tagline {
+  margin: 12px 0;
+  color: var(--ivory);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.contact-hero__word {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+}
+
+.contact-hero__word svg {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.contact-hero__text {
+  max-width: 500px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.contact-hero__wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(45px, 7vw, 100px);
+  fill: var(--ivory);
+}
+
+.contact-hero a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .contact-hero__content {
+    margin: 0;
+    padding: 32px 24px;
+  }
+
+  .contact-hero h1 {
+    font-size: 3rem;
+  }
+
+  .contact-hero__photo {
+    position: relative;
+    order: 1;
+    width: 100%;
+    height: clamp(280px, 85vw, 420px);
+    z-index: 0;
+  }
+
+  .contact-hero__shade {
+    display: none;
+  }
+}
