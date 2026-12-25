@@ -1,3 +1,6 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import "./ContactHero.css";
 
 type ContactHeroProps = {
@@ -7,6 +10,16 @@ type ContactHeroProps = {
 export default function ContactHero({
   imageSrc = "/images/contact-hero.jpg",
 }: ContactHeroProps) {
+  function scrollToForm(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    document
+      .getElementById("enquiry")
+      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+  }
+
   return (
     <section className="contact-hero">
       <img
@@ -17,38 +30,33 @@ export default function ContactHero({
       <div className="contact-hero__shade" />
 
       <div className="contact-hero__content">
-        <svg
-          className="contact-hero__sprig"
-          viewBox="0 0 60 44"
-          aria-hidden="true"
-        >
-          <path d="M4 40C20 36 34 26 42 8" />
-          <path d="M42 8C34 8 32 16 36 20C43 18 45 12 42 8Z" />
-          <path d="M31 27C30 18 24 14 20 15C19 22 24 27 31 27Z" />
-          <path d="M32 26C38 20 48 20 54 24C48 30 38 31 32 26Z" />
-        </svg>
-
-        <h1>Contact Us</h1>
-        <p className="contact-hero__tagline">
-          Let’s stay{" "}
-          <span className="contact-hero__word">
-            connected.
-            <svg
-              viewBox="0 0 260 14"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path d="M3 11C70 3 180 1 257 8" />
-            </svg>
-          </span>
-        </p>
+        <p className="contact-hero__eyebrow">Contact Us</p>
+        <h1>
+          Let’s talk about
+          <br />
+          <span className="contact-hero__emphasis">what you need.</span>
+          <svg
+            className="contact-hero__underline"
+            viewBox="0 0 300 12"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+          >
+            <path d="M2 8.5C65 4.8 185 2.8 298 5.2C299 5.25 299 6 298 6C180 3.9 65 6.7 2 11C.8 11.2.8 9.1 2 8.5Z" />
+          </svg>
+        </h1>
         <p className="contact-hero__text">
           Need an extra pair of hands? Whether you&apos;re looking for help with
           household tasks, family transport, appointments or everyday errands,
-          we&apos;d love to hear from you. Get in touch and let&apos;s discuss how
-          The Daily Assist can make your day a little easier.
+          we&apos;d love to hear from you. Tell us what you need, and let&apos;s
+          discuss how The Daily Assist can make your day a little easier.
         </p>
-
+        <a
+          className="contact-hero__btn"
+          href="#enquiry"
+          onClick={scrollToForm}
+        >
+          Send an Enquiry
+        </a>
       </div>
 
       <svg
