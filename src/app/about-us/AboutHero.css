@@ -1,8 +1,8 @@
 .about-hero {
-  --hero-green: var(--deep-sage, #24422f);
+  --hero-green: var(--deep-sage);
   --hero-sage: #8fa57f;
   --hero-cream: #eee8d8;
-  --hero-page: #fdfcf8;
+  --hero-page: #f3f0e8;
   --hero-peach: #fb9d5b;
   position: relative;
   isolation: isolate;
@@ -66,9 +66,9 @@
 .about-hero__title {
   margin: 8px 0 0;
   color: inherit;
-  font-size: 3.75rem;
-  font-weight: 500;
-  line-height: 0.98;
+  font-size: var(--type-hero-size);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-line);
 }
 
 .about-hero__title span {
@@ -96,8 +96,8 @@
   max-width: 470px;
   margin: 0;
   color: #dfe6da;
-  font-size: 0.875rem;
-  line-height: 1.5rem;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
 }
 
 .about-hero__actions {
@@ -194,6 +194,12 @@
 
 @media (max-width: 767px) {
   .about-hero__title {
-    font-size: 3rem;
+    font-size: var(--type-hero-size);
+  }
+}
+
+@media (min-width: 768px) {
+  .about-hero__title {
+    font-size: 60px;
   }
 }

@@ -22,31 +22,29 @@
 
 .cp-grid {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: 5fr 4fr;
+  gap: 32px;
+  align-items: stretch;
   scroll-margin-top: 90px;
-}
-
-.contact-page h2,
-.contact-page h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 400;
 }
 
 .contact-page h2 {
   margin: 0 0 12px;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--type-section-size);
+  font-weight: var(--type-section-weight);
+  line-height: var(--type-section-line);
 }
 
 .contact-page p {
-  line-height: 1.65;
+  font-size: var(--type-description-size);
+  line-height: var(--type-description-line);
 }
 
 .cp-form,
 .cp-panel {
-  padding: 36px;
   border-radius: 22px;
+  padding: 36px;
 }
 
 .cp-form {
@@ -54,14 +52,10 @@
   box-shadow: 0 12px 32px #28372d14;
 }
 
-.cp-curve {
-  display: block;
-  width: 144px;
-  height: 12px;
-  fill: none;
-  stroke: var(--terracotta);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.cp-intro {
+  margin: 0 0 18px;
+  max-width: 610px;
+  line-height: 1.6;
 }
 
 .cp-row {
@@ -74,43 +68,48 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .cp-field label {
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .cp-field input,
+.cp-field select,
 .cp-field textarea {
   width: 100%;
-  margin-top: 8px;
-  padding: 13px 15px;
-  border: 1px solid var(--taupe);
-  border-radius: 8px;
-  background: var(--ivory);
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #c7c1b6;
+  border-radius: 6px;
+  background: #fff;
   color: inherit;
   font: inherit;
-  font-weight: 400;
+  font-size: 0.95rem;
 }
 
 .cp-field textarea {
-  min-height: 120px;
+  min-height: 150px;
   resize: vertical;
 }
 
 .cp-form button {
   margin-top: 24px;
-  padding: 15px 34px;
+  padding: 13px 30px;
   border: 0;
   border-radius: 999px;
   background: var(--terracotta);
   color: #fff;
-  font-family: inherit;
-  font-size: 1rem;
+  font: inherit;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 18px #c47b5a44;
+}
+
+.cp-status {
+  margin-bottom: 0;
 }
 
 .cp-status:not(:empty) {
@@ -128,49 +127,60 @@
   color: #fff;
 }
 
+.cp-panel h2 {
+  color: #fff;
+  font-size: var(--type-section-size);
+}
+
+.cp-panel > p {
+  margin: 0;
+  line-height: 1.65;
+}
+
 .cp-panel ul {
-  margin: 32px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .cp-panel li {
   display: flex;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 14px;
+  padding: 18px 0;
   border-top: 1px solid #ffffff44;
 }
 
 .cp-panel li div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
-.cp-panel a {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+.cp-panel strong {
+  font-size: 0.95rem;
+}
+
+.cp-panel small {
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .cp-icon {
   display: grid;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
   place-items: center;
-  border-radius: 50%;
-  background: #ffffff22;
   fill: none;
   stroke: #fff;
   stroke-width: 1.6;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .cp-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .cp-next {
@@ -181,8 +191,8 @@
 .cp-next ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin: 32px 0 0;
+  gap: 24px;
+  margin: 34px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -192,20 +202,27 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  line-height: 1.5;
 }
 
 .cp-next li span {
   display: grid;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  width: 52px;
-  height: 52px;
   border: 2px solid var(--terracotta);
   border-radius: 50%;
+  color: var(--charcoal);
   font-weight: 700;
 }
 
-.contact-page :is(a, button, input, textarea):focus-visible {
+.cp-next li p {
+  max-width: 190px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-page :is(a, button, input, select, textarea):focus-visible {
   outline: 3px solid var(--terracotta);
   outline-offset: 2px;
 }
@@ -218,11 +235,15 @@
   }
 
   .cp-grid {
-    gap: 32px;
+    gap: 24px;
   }
 
   .cp-form,
   .cp-panel {
     padding: 24px;
+  }
+
+  .cp-next ol {
+    gap: 32px;
   }
 }

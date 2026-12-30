@@ -4,11 +4,12 @@ import { useState, type FormEvent } from "react";
 import "./ContactPage.css";
 
 const paths = {
-  phone:
-    "M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z",
+  calendar:
+    "M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z",
   chat:
-    "M3 21l1.500-5A9 9 0 1 1 8 19.500ZM9 8c-1 3 4 8 7 7l.500-2-2.500-1-1 1c-1.500-.500-2.500-1.500-3-3l1-1-1-2Z",
-  mail: "M3 6h18v12H3ZM3 7l9 7 9-7",
+    "M4 4h16v13H9l-5 4ZM8 9h8M8 13h5",
+  heart:
+    "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z",
 };
 
 type IconName = keyof typeof paths;
@@ -23,35 +24,29 @@ function Icon({ name }: { name: IconName }) {
   );
 }
 
-const contacts = [
+const supportItems = [
   {
-    icon: "phone",
-    label: "Call Us",
-    value: "+260 958 187 073",
-    note: "Call us to discuss how we can help.",
-    href: "tel:+260958187073",
+    icon: "calendar",
+    title: "Booking Enquiries",
+    text: "Discuss your requirements and preferred date.",
   },
   {
     icon: "chat",
-    label: "WhatsApp",
-    value: "+260 967 387 192",
-    note: "Message us directly on WhatsApp.",
-    href: "https://wa.me/260967387192",
+    title: "Questions",
+    text: "Ask us about our services.",
   },
   {
-    icon: "mail",
-    label: "Email Us",
-    value: "thedailyassist01@gmail.com",
-    note: "Send us your questions by email.",
-    href: "mailto:thedailyassist01@gmail.com",
+    icon: "heart",
+    title: "Personal Assistance",
+    text: "Let’s understand the support you need.",
   },
 ] as const;
 
 const nextSteps = [
-  ["1", "Tell us what you need", "Share a few details using the form or contact us directly."],
-  ["2", "We’ll get back to you", "We’ll follow up to learn more and answer your questions."],
-  ["3", "Talk through your options", "Together, we’ll discuss the practical help that fits."],
-  ["4", "Agree the next steps", "If it feels right, we’ll decide how to get started."],
+  ["1", "We receive your enquiry."],
+  ["2", "We discuss your requirements."],
+  ["3", "We confirm availability and costs."],
+  ["4", "Your booking is confirmed once agreed."],
 ] as const;
 
 export default function ContactPage() {
@@ -63,12 +58,16 @@ export default function ContactPage() {
     const name = String(formData.get("name") ?? "");
     const email = String(formData.get("email") ?? "");
     const phone = String(formData.get("phone") ?? "");
+    const preferredDate = String(formData.get("preferredDate") ?? "");
+    const service = String(formData.get("service") ?? "");
     const message = String(formData.get("message") ?? "");
     const subject = `Contact enquiry from ${name}`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
       phone ? `Phone: ${phone}` : "",
+      preferredDate ? `Preferred date: ${preferredDate}` : "",
+      `Service required: ${service}`,
       "",
       message,
     ].join("\n");
@@ -84,76 +83,88 @@ export default function ContactPage() {
       <main className="cp-main">
         <div id="enquiry" className="cp-grid">
           <form className="cp-form" onSubmit={handleSubmit}>
-            <h2>Send Us a Message</h2>
-            <svg
-              className="cp-curve"
-              viewBox="0 0 144 12"
-              aria-hidden="true"
-            >
-              <path d="M2 10C40 3 95 1 142 7" />
-            </svg>
-            <p>Fill out the form and we’ll get back to you shortly.</p>
+            <h2>We’d love to hear from you.</h2>
+            <p className="cp-intro">
+              Tell us a little about the assistance you&apos;re looking for, and
+              we&apos;ll be happy to discuss how we can help.
+            </p>
+
             <div className="cp-row">
               <div className="cp-field">
-                <label htmlFor="contact-name">Your Name</label>
+                <label htmlFor="contact-name">Full Name *</label>
                 <input
                   id="contact-name"
                   name="name"
-                  placeholder="Your name"
                   autoComplete="name"
                   required
                 />
               </div>
               <div className="cp-field">
-                <label htmlFor="contact-email">Your Email</label>
+                <label htmlFor="contact-email">Email Address *</label>
                 <input
                   id="contact-email"
                   name="email"
                   type="email"
-                  placeholder="you@example.com"
                   autoComplete="email"
                   required
                 />
               </div>
             </div>
-            <div className="cp-field">
-              <label htmlFor="contact-phone">Phone Number (optional)</label>
-              <input
-                id="contact-phone"
-                name="phone"
-                type="tel"
-                placeholder="Your phone number"
-                autoComplete="tel"
-              />
+
+            <div className="cp-row">
+              <div className="cp-field">
+                <label htmlFor="contact-phone">Phone Number</label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                />
+              </div>
+              <div className="cp-field">
+                <label htmlFor="contact-date">Preferred Date</label>
+                <input id="contact-date" name="preferredDate" type="date" />
+              </div>
             </div>
+
             <div className="cp-field">
-              <label htmlFor="contact-message">Your Message</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                placeholder="How can we help you and your family?"
-                required
-              />
+              <label htmlFor="contact-service">Service Required *</label>
+              <select id="contact-service" name="service" defaultValue="" required>
+                <option value="" disabled>
+                  Choose a service
+                </option>
+                <option>Household assistance</option>
+                <option>Family transport</option>
+                <option>Appointments</option>
+                <option>Everyday errands</option>
+                <option>Personal assistance</option>
+                <option>Other</option>
+              </select>
             </div>
-            <button type="submit">Send Message</button>
+
+            <div className="cp-field">
+              <label htmlFor="contact-message">Message / Tell Us What You Need *</label>
+              <textarea id="contact-message" name="message" rows={5} required />
+            </div>
+
+            <button type="submit">Send Enquiry</button>
             <p className="cp-status" role="status">{status}</p>
           </form>
 
           <aside className="cp-panel">
-            <h2>Get in Touch</h2>
+            <h2>Let&apos;s make life a little easier.</h2>
             <p>
-              Reach out in the way that works best for you. Our friendly team
-              is ready to listen and support you and your family.
+              Not sure which service you need? That&apos;s okay! Tell us a little
+              about what you&apos;re looking for, and we&apos;ll help you explore
+              the right support.
             </p>
             <ul>
-              {contacts.map(({ icon, label, value, note, href }) => (
-                <li key={label}>
+              {supportItems.map(({ icon, title, text }) => (
+                <li key={title}>
                   <Icon name={icon} />
                   <div>
-                    <strong>{label}</strong>
-                    <a href={href}>{value}</a>
-                    <small>{note}</small>
+                    <strong>{title}</strong>
+                    <small>{text}</small>
                   </div>
                 </li>
               ))}
@@ -164,11 +175,10 @@ export default function ContactPage() {
         <section className="cp-next" aria-labelledby="cp-next-title">
           <h2 id="cp-next-title">What happens next?</h2>
           <ol>
-            {nextSteps.map(([number, title, text]) => (
+            {nextSteps.map(([number, text]) => (
               <li key={number}>
                 <span aria-hidden="true">{number}</span>
-                <strong>{title}</strong>
-                {text}
+                <p>{text}</p>
               </li>
             ))}
           </ol>

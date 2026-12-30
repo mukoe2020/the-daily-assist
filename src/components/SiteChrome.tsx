@@ -25,7 +25,7 @@ function BrandLockup({ placement }: { placement: "header" | "footer" }) {
   );
 }
 
-type ActivePage = "home" | "about-us" | "contact";
+type ActivePage = "home" | "services" | "how-it-works" | "trust-safety" | "about-us" | "contact";
 
 const navigationLinks: {
   label: string;
@@ -33,10 +33,10 @@ const navigationLinks: {
   activePage?: ActivePage;
 }[] = [
   { label: "Home", href: "/", activePage: "home" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services", activePage: "services" },
   { label: "About Us", href: "/about-us", activePage: "about-us" },
-  { label: "Trust & Safety", href: "/#contact" },
-  { label: "How It Works", href: "/#services" },
+  { label: "Trust & Safety", href: "/trust-safety", activePage: "trust-safety" },
+  { label: "How It Works", href: "/how-it-works", activePage: "how-it-works" },
   { label: "Contact Us", href: "/contact", activePage: "contact" },
 ];
 
