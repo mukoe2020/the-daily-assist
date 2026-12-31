@@ -10,31 +10,30 @@ const promises = [
 ] as const;
 
 export default function TrustSafety({
-  whatsapp = "",
-  formUrl = "/indemnity-form.pdf",
+  formUrl = "/The-Daily-Assist-Indemnity-Form.pdf",
 }: {
-  whatsapp?: string;
   formUrl?: string;
 }) {
-  const chat = whatsapp ? `https://wa.me/${whatsapp}` : "/contact";
-
   return (
     <div className="ts">
       <section className="ts-hero">
         <img src="/images/safety-hero.jpg" alt="A smiling driver in a yellow jersey behind the wheel" />
         <div>
-          <h1>Trust &amp;<br /><em>Safety</em></h1>
+          <h1>Trust &amp; <em>Safety</em></h1>
           <svg className="ts-slash" viewBox="0 0 420 22" aria-hidden="true">
             <path d="M4 18C120 6 280 2 416 12" />
           </svg>
-          <p className="ts-tag">Your family’s safety is our priority.</p>
+          <p className="ts-tag">Your trust matters in everything we do.</p>
           <p>
-            Every driver and helper is carefully vetted, so you can feel confident{" "}
-            <strong>your loved ones are in safe hands</strong>, every time.
+            We understand that inviting someone to assist with your family, home
+            and everyday responsibilities requires confidence. From responsible
+            driving and thoughtful transport arrangements to respectful assistance
+            at home, we are committed to safety, clear communication and
+            accountability at every step.
           </p>
           <p className="ts-actions">
-            <a className="ts-btn" href="/contact">Get in Touch</a>
-            <a href="/how-it-works">How It Works →</a>
+            <a className="ts-btn" href="/contact#enquiry">Get in Touch</a>
+            <a href="/how-it-works">How It Works</a>
           </p>
         </div>
         <svg className="ts-wave" viewBox="0 0 1184 90" preserveAspectRatio="none" aria-hidden="true">
@@ -62,14 +61,29 @@ export default function TrustSafety({
             <path d="M5 3h9l5 5v13H5ZM14 3v5h5M8 11h8M8 14h5M13 18l2 2 4-4" />
           </svg>
           <div>
-            <h2>Indemnity Form</h2>
+            <h2>
+              <a href={formUrl} download>Indemnity Form</a>
+            </h2>
             <p>
               Please download, complete and sign before your first booking. Send
               the signed copy back to us on WhatsApp.
             </p>
             <p className="ts-actions">
-              <a className="ts-btn" href={formUrl} download>Download Indemnity Form ↓</a>
-              <a className="ts-outline" href={chat}>Send on WhatsApp</a>
+              <a className="ts-btn" href={formUrl} download>Download Indemnity Form</a>
+              <a
+                className="ts-outline"
+                href="mailto:thedailyassist01@gmail.com?subject=Completed%20Indemnity%20Form"
+              >
+                Email us your completed form
+              </a>
+              <a
+                className="ts-outline"
+                href="https://wa.me/260967387192"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send on WhatsApp
+              </a>
             </p>
           </div>
         </div>
@@ -96,7 +110,14 @@ export default function TrustSafety({
             <h2>Questions about safety?</h2>
             <p>Chat to us, we are happy to explain.</p>
           </div>
-          <a className="personalised-cta-link" href={chat}>Chat on WhatsApp</a>
+          <a
+            className="personalised-cta-link"
+            href="https://wa.me/260967387192"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
         </div>
       </section>
     </div>

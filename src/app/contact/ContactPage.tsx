@@ -52,37 +52,46 @@ const nextSteps = [
 export default function ContactPage() {
   const [status, setStatus] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "");
-    const email = String(formData.get("email") ?? "");
-    const phone = String(formData.get("phone") ?? "");
-    const preferredDate = String(formData.get("preferredDate") ?? "");
-    const service = String(formData.get("service") ?? "");
-    const message = String(formData.get("message") ?? "");
-    const subject = `Contact enquiry from ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      phone ? `Phone: ${phone}` : "",
-      preferredDate ? `Preferred date: ${preferredDate}` : "",
-      `Service required: ${service}`,
-      "",
-      message,
-    ].join("\n");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    formData.set("_subject", "Contact enquiry from The Daily Assist");
+    setStatus("Sending your enquiry…");
 
-    window.location.href = `mailto:thedailyassist01@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus(
-      "Your email app should open with your message. If it doesn’t, email thedailyassist01@gmail.com.",
-    );
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/thedailyassist01@gmail.com",
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      form.reset();
+      setStatus("Thank you. Your enquiry has been sent successfully.");
+    } catch {
+      setStatus(
+        "We couldn’t send your enquiry. Please try again or email thedailyassist01@gmail.com.",
+      );
+    }
   }
 
   return (
     <div className="contact-page">
       <main className="cp-main">
         <div id="enquiry" className="cp-grid">
-          <form className="cp-form" onSubmit={handleSubmit}>
+          <form
+            className="cp-form"
+            action="https://formsubmit.co/thedailyassist01@gmail.com"
+            method="POST"
+            onSubmit={handleSubmit}
+          >
             <h2>We’d love to hear from you.</h2>
             <p className="cp-intro">
               Tell us a little about the assistance you&apos;re looking for, and

@@ -17,13 +17,14 @@ export default function HowItWorks() {
           <svg className="hw-slash" viewBox="0 0 420 22" aria-hidden="true">
             <path d="M4 18C120 6 280 2 416 12" />
           </svg>
-          <p className="hw-tag">A simple process<br />for convenience.</p>
+          <p className="hw-tag">A simple process for convenience.</p>
           <p>
-            Getting support is easy. Tell us what you need, <strong>we’ll handle
-            the details</strong>, so you can relax knowing it’s covered.
+            Getting the support you need should be simple. Tell us what you need,
+            and we&apos;ll take care of the arrangements so you can focus on what
+            matters.
           </p>
           <p className="hw-actions">
-            <a className="hw-btn" href="/contact">Get in Touch</a>
+            <a className="hw-btn" href="/contact#enquiry">Get in Touch</a>
             <a href="/services">Our Services</a>
           </p>
         </div>
@@ -36,7 +37,18 @@ export default function HowItWorks() {
       <ol className="hw-steps">
         {steps.map(([title, text, alt], i) => (
           <li key={title}>
-            <img src={`/images/step-${i + 1}.jpg`} alt={alt} />
+            <img
+              src={
+                i === 0
+                  ? "/images/how-step-1.png"
+                  : i === 1
+                    ? "/images/how-step-2.png"
+                    : i === 2
+                      ? "/images/how-step-3.png"
+                      : "/images/step-3.jpg"
+              }
+              alt={alt}
+            />
             <span aria-hidden="true">{i + 1}</span>
             <div><h2>{title}</h2><p>{text}</p></div>
           </li>
@@ -50,7 +62,7 @@ export default function HowItWorks() {
         <div>
           <h2>It’s that <em>simple.</em></h2>
           <p>Let The Daily Assist take care of the details.</p>
-          <a className="hw-btn" href="/contact">Get in Touch</a>
+          <a className="hw-btn" href="/contact#enquiry">Get in Touch</a>
         </div>
       </section>
     </div>

@@ -3,32 +3,44 @@ import { Footer, Navbar } from "../components/SiteChrome";
 
 const services = [
   {
-    tag: "01 · Hosting",
+    tag: "01 · HOSTING",
     title: "Hosting Assistance",
-    forText: "Service details coming soon.",
+    forText:
+      "Enjoy your guests while we help with the preparation, refreshments, serving and tidying up afterwards.",
     inclusions: ["Set & Go", "Set, Serve & Support", "Post-event clean-up"],
-    image: "/images/package-hosting.svg",
+    image: "/images/package-hosting.webp",
   },
   {
-    tag: "02 · Home",
-    title: "Everyday Home",
-    forText: "Service details coming soon.",
-    inclusions: ["Household support", "Laundry assistance", "Everyday errands"],
-    image: "/images/package-home.svg",
+    tag: "02 · HOUSEHOLD",
+    title: "Everyday Home Assistance",
+    forText:
+      "Keep your home organised with help for cleaning, laundry, ironing and the everyday chores that pile up.",
+    inclusions: ["Household support", "Laundry assistance", "Ironing"],
+    image: "/images/package-home.webp",
   },
   {
-    tag: "03 · Family",
-    title: "Family Flow",
-    forText: "Service details coming soon.",
-    inclusions: ["School runs", "Family support", "Agreed activities"],
-    image: "/images/package-family.svg",
+    tag: "03 · TRANSPORT & FAMILY",
+    title: "Family & Transport Assistance",
+    forText:
+      "Get your family where they need to be with pre-arranged transport for daily routines and appointments.",
+    inclusions: [
+      "School drop-offs & pick-ups",
+      "Airport pick-ups & drop-offs",
+      "Hospital visits for the elderly",
+    ],
+    image: "/images/package-family.png",
   },
   {
-    tag: "04 · Errands",
-    title: "Everyday Errands",
-    forText: "Service details coming soon.",
-    inclusions: ["Grocery shopping", "Collections", "Everyday essentials"],
-    image: "/images/package-errands.svg",
+    tag: "04 · PERSONAL SUPPORT",
+    title: "Personal Assistance & Errands",
+    forText:
+      "Save time with help for shopping, collections and other agreed errands, so you can focus on what matters.",
+    inclusions: [
+      "Grocery & personal shopping",
+      "Prescription collections with authorisation",
+      "Dry-cleaning collections",
+    ],
+    image: "/images/package-errands.png",
   },
 ] as const;
 
@@ -82,7 +94,7 @@ export default function Home() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#contact" className="btn-enquiry">
+              <a href="/contact#enquiry" className="btn-enquiry">
                 Book Your Package
               </a>
               <a
@@ -184,6 +196,68 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <section className="purpose" aria-labelledby="purpose-heading">
+            <h2 id="purpose-heading" className="purpose-heading">
+              Why{" "}
+              <span>
+                we do
+                <svg aria-hidden="true" viewBox="0 0 320 18">
+                  <path d="M5 13C90 2 220 2 315 10" />
+                </svg>
+              </span>{" "}
+              what we do.
+            </h2>
+            <p className="purpose-intro">
+              We believe everyday responsibilities shouldn&apos;t have to fall
+              entirely on you. The Daily Assist exists to make everyday life more
+              manageable through thoughtful, dependable and practical support.
+            </p>
+
+            <div className="purpose-grid">
+              <article className="purpose-card">
+                <div className="purpose-card-top">
+                  <span className="purpose-card-number">01</span>
+                  <svg aria-hidden="true" className="purpose-icon" viewBox="0 0 48 48">
+                    <path d="M8 31c6-5 11-7 17-7 5 0 9 3 15 7" />
+                    <path d="M24 24c-5-8-1-15 8-17 1 9-2 15-8 17Z" />
+                    <path d="M24 24c2-7 8-10 15-8-2 8-7 11-15 8Z" />
+                    <path d="M24 24v16" />
+                  </svg>
+                </div>
+                <h3>Make life easier</h3>
+                <p>Taking some of the pressure out of everyday responsibilities.</p>
+              </article>
+
+              <article className="purpose-card">
+                <div className="purpose-card-top">
+                  <span className="purpose-card-number">02</span>
+                  <svg aria-hidden="true" className="purpose-icon" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="17" />
+                    <path d="M24 13v12l8 5" />
+                  </svg>
+                </div>
+                <h3>Give time back</h3>
+                <p>Making more room for family, work, rest and what matters.</p>
+              </article>
+
+              <article className="purpose-card">
+                <div className="purpose-card-top">
+                  <span className="purpose-card-number">03</span>
+                  <svg aria-hidden="true" className="purpose-icon" viewBox="0 0 48 48">
+                    <path d="M24 5c6 4 11 5 17 6v12c0 10-7 16-17 20C14 39 7 33 7 23V11c6-1 11-2 17-6Z" />
+                    <path d="M24 31c-7-4-10-8-7-12 2-3 5-3 7-1 2-2 5-2 7 1 3 4 0 8-7 12Z" />
+                  </svg>
+                </div>
+                <h3>Make support dependable</h3>
+                <p>
+                  Offering practical assistance built around care, trust and
+                  responsibility.
+                </p>
+              </article>
+            </div>
+          </section>
+
         </div>
       </section>
 

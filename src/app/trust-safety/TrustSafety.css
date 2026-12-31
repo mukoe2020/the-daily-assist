@@ -58,8 +58,8 @@
 .ts-hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: 620px;
+  overflow: visible;
+  min-height: 600px;
   background: var(--deep-sage);
   color: #F3F0E8;
 }
@@ -68,19 +68,19 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 50%;
+  width: 58%;
   height: 100%;
   object-fit: cover;
   object-position: 65% top;
   z-index: -1;
-  -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 30%);
-  mask-image: linear-gradient(to right, transparent 4%, #000 30%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
 }
 
 .ts-hero > div {
-  max-width: 480px;
+  max-width: 500px;
   margin-left: 7%;
-  padding: 64px 0 120px;
+  padding: 64px 0 180px;
 }
 
 .ts h1 {
@@ -121,8 +121,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 32px;
+  margin-top: 30px;
   font-weight: 700;
+}
+
+.ts-hero .ts-actions a:last-child {
+  display: inline-block;
+  padding: 13px 30px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  text-decoration: none;
 }
 
 .ts-wave {
@@ -130,7 +139,7 @@
   left: 0;
   bottom: -1px;
   width: 100%;
-  height: clamp(45px, 7vw, 90px);
+  height: clamp(70px, 12vw, 180px);
   fill: var(--ivory);
 }
 
@@ -285,7 +294,7 @@
 }
 
 
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   .ts-hero {
     display: flex;
     flex-direction: column;
@@ -300,7 +309,7 @@
     position: relative;
     order: 1;
     width: 100%;
-    height: 380px;
+    height: 320px;
     -webkit-mask-image: none;
     mask-image: none;
   }

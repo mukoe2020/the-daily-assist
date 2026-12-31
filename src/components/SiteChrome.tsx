@@ -37,7 +37,7 @@ const navigationLinks: {
   { label: "About Us", href: "/about-us", activePage: "about-us" },
   { label: "Trust & Safety", href: "/trust-safety", activePage: "trust-safety" },
   { label: "How It Works", href: "/how-it-works", activePage: "how-it-works" },
-  { label: "Contact Us", href: "/contact", activePage: "contact" },
+  { label: "Contact Us", href: "/contact#enquiry", activePage: "contact" },
 ];
 
 export function Navbar({ activePage }: { activePage: ActivePage }) {
@@ -62,11 +62,11 @@ export function Navbar({ activePage }: { activePage: ActivePage }) {
         })}
       </nav>
 
-      <Link href="/contact" className="btn-enquiry desktop-enquiry">
+      <Link href="/contact#enquiry" className="btn-enquiry desktop-enquiry">
         Book Now
       </Link>
 
-      <Link href="/contact" className="btn-enquiry mobile-enquiry md:hidden">
+      <Link href="/contact#enquiry" className="btn-enquiry mobile-enquiry md:hidden">
         Book Now
       </Link>
     </header>
@@ -87,8 +87,10 @@ export function Footer() {
           </p>
 
           <div className="mt-4 flex gap-3">
-            <span
-              role="img"
+            <a
+              href="https://instagram.com/thedailyassist.zm"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Instagram"
               className="flex h-11 w-11 items-center justify-center rounded-full bg-charcoal text-ivory transition-colors hover:bg-terracotta"
             >
@@ -97,26 +99,30 @@ export function Footer() {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
               </svg>
-            </span>
-            <span
-              role="img"
+            </a>
+            <a
+              href="https://www.facebook.com/share/p/1ANdjhevHi/"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Facebook"
               className="flex h-11 w-11 items-center justify-center rounded-full bg-charcoal text-ivory transition-colors hover:bg-terracotta"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
                 <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z" />
               </svg>
-            </span>
-            <span
-              role="img"
+            </a>
+            <a
+              href="https://wa.me/260967387192"
               aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex h-11 w-11 items-center justify-center rounded-full bg-charcoal text-ivory transition-colors hover:bg-terracotta"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" />
                 <path d="M9 8.5c.3-.6.7-.5 1-.5l.8 1.8c.1.3-.3.7-.6 1 .5 1.2 1.5 2.1 2.7 2.6.3-.3.7-.8 1-.8l1.8.9c.3.2.2.8-.1 1.1-.6.7-1.4 1-2.4.7-2.7-.8-4.7-2.8-5.3-4.6-.4-1.1.2-1.9 1.1-2.2Z" />
               </svg>
-            </span>
+            </a>
             <span
               role="img"
               aria-label="TikTok"
@@ -143,7 +149,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-ivory/70">
             <li><Link href="/#contact" className="hover:text-ivory">Trust &amp; Safety</Link></li>
             <li><Link href="/#services" className="hover:text-ivory">How It Works</Link></li>
-            <li><Link href="/contact" className="hover:text-ivory">Contact &amp; Book</Link></li>
+            <li><Link href="/contact#enquiry" className="hover:text-ivory">Contact &amp; Book</Link></li>
           </ul>
         </div>
 

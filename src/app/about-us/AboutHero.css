@@ -6,8 +6,7 @@
   --hero-peach: #fb9d5b;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  height: min(620px, 90vh);
+  overflow: visible;
   min-height: 600px;
   background: var(--hero-green);
   color: #fdfcf8;
@@ -17,7 +16,7 @@
   position: absolute;
   inset: 0 0 0 auto;
   z-index: -1;
-  width: 56%;
+  width: 58%;
 }
 
 .about-hero__photo img {
@@ -26,8 +25,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 28%);
-  mask-image: linear-gradient(to right, transparent, #000 28%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
 }
 
 .about-hero__photo::after {
@@ -58,13 +57,13 @@
 }
 
 .about-hero__content {
-  max-width: 640px;
-  margin-left: 8.5%;
-  padding: 60px 0 150px;
+  max-width: 500px;
+  margin-left: 7%;
+  padding: 64px 0 180px;
 }
 
 .about-hero__title {
-  margin: 8px 0 0;
+  margin: 0;
   color: inherit;
   font-size: var(--type-hero-size);
   font-weight: var(--type-hero-weight);
@@ -104,8 +103,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 30px;
-  margin-top: 32px;
+  gap: 32px;
+  margin-top: 30px;
 }
 
 .about-hero__btn,
@@ -118,7 +117,7 @@
 }
 
 .about-hero__btn {
-  padding: 15px 26px;
+  padding: 15px 32px;
   border-radius: 999px;
   background: var(--hero-peach);
   color: #fff;
@@ -130,6 +129,9 @@
 }
 
 .about-hero__story {
+  padding: 13px 30px;
+  border: 1px solid #fff;
+  border-radius: 999px;
   color: #fff;
 }
 
@@ -143,7 +145,7 @@
   bottom: -1px;
   left: 0;
   width: 100%;
-  height: clamp(60px, 10vw, 140px);
+  height: clamp(70px, 12vw, 180px);
 }
 
 .wave-sage {
@@ -158,7 +160,7 @@
   fill: var(--hero-page);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .about-hero {
     display: flex;
     flex-direction: column;
@@ -175,16 +177,16 @@
     position: relative;
     z-index: 0;
     width: 100%;
-    height: clamp(280px, 85vw, 420px);
+    height: 320px;
   }
 
   .about-hero__photo img {
-    -webkit-mask-image: linear-gradient(transparent, #000 25%);
-    mask-image: linear-gradient(transparent, #000 25%);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .about-hero__photo::after {
-    inset: 25% 0 0;
+    display: none;
   }
 
   .about-hero__lines {

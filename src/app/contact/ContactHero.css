@@ -4,8 +4,8 @@
   --ivory: #f3f0e8;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: 610px;
+  overflow: visible;
+  min-height: 600px;
   background: var(--deep-sage);
   color: #fff;
 }
@@ -15,7 +15,7 @@
   top: 0;
   right: 0;
   z-index: -2;
-  width: 70%;
+  width: 58%;
   height: 100%;
   object-fit: cover;
 }
@@ -28,9 +28,9 @@
 }
 
 .contact-hero__content {
-  max-width: 600px;
-  margin-left: 7.5%;
-  padding: 68px 0 140px;
+  max-width: 500px;
+  margin-left: 7%;
+  padding: 64px 0 180px;
 }
 
 .contact-hero__eyebrow {
@@ -84,7 +84,7 @@
 
 .contact-hero__btn {
   display: inline-block;
-  padding: 15px 30px;
+  padding: 15px 32px;
   border-radius: 999px;
   background: var(--terracotta);
   color: #fff;
@@ -102,11 +102,11 @@
   bottom: -1px;
   left: 0;
   width: 100%;
-  height: clamp(45px, 7vw, 100px);
+  height: clamp(70px, 12vw, 180px);
   fill: var(--ivory);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   .contact-hero {
     display: flex;
     flex-direction: column;
@@ -121,11 +121,12 @@
     position: relative;
     order: 1;
     width: 100%;
-    height: 340px;
+    height: 320px;
     z-index: 0;
   }
 
   .contact-hero__shade {
     display: none;
   }
+
 }

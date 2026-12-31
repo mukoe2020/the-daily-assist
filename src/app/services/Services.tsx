@@ -7,7 +7,7 @@ const services = [
   {
     tag: "Hosting",
     title: "Hosting Assistance",
-    image: "/images/hosting.jpg",
+    image: "/images/service-hosting.png",
     description: "Practical support to help you prepare, manage and tidy up your home when hosting guests. Choose the level of assistance that suits your gathering.",
     options: [
       { title: "Set & Go", items: ["Preparation and arrangement of the hosting space.", "Table setting and seating arrangements.", "Organising and presenting client-provided food and refreshments.", "General preparation to ensure the space is ready for guests."] },
@@ -18,53 +18,51 @@ const services = [
   {
     tag: "Home",
     title: "The Bachelors Package",
-    image: "/images/package.jpg",
+    image: "/images/service-household.png",
     description: "Practical household assistance for individuals and households who want to enjoy a clean, organised and well-managed home without having to handle every chore themselves.",
     inclusions: ["General household cleaning.", "Grocery shopping and collection.", "Fridge and pantry restocking.", "Laundry and washing.", "Ironing and clothing organisation.", "Dry-cleaning drop-offs and collections.", "Shopping for household essentials.", "Agreed household errands."],
   },
   {
     tag: "Family",
     title: "School Run Assistance",
-    image: "/images/school.jpg",
+    image: "/images/service-school-run.png",
     description: "Dependable transport assistance to help families manage their children's daily school journeys and busy schedules.",
     inclusions: ["Morning school drop-offs.", "Afternoon school pick-ups.", "Pre-arranged school transportation.", "Agreed transport to and from children’s school-related activities."],
   },
   {
     tag: "Transport",
     title: "Work & Airport Transportation",
-    image: "/images/airport.jpg",
+    image: "/images/service-airport.webp",
     description: "Convenient and dependable transportation for everyday work commitments and planned airport journeys.",
     inclusions: ["Daily work commutes.", "Morning workplace drop-offs.", "Afternoon and evening collections.", "Airport drop-offs.", "Airport pick-ups.", "Pre-arranged transportation for agreed journeys."],
   },
   {
     tag: "Family",
     title: "Children's Special Transport Assistance",
-    image: "/images/school.jpg",
+    image: "/images/service-childrens-special-transport.png",
     description: "Thoughtful, pre-arranged transportation assistance for children who may require additional consideration, support or special transport arrangements.",
     inclusions: ["Transport to hospital appointments.", "Transport to clinic appointments.", "Pre-arranged journeys for children with additional support needs.", "Transportation for children with medical conditions, subject to suitable arrangements.", "Agreed transport assistance based on the child's individual requirements."],
   },
   {
     tag: "Family",
     title: "Elderly & Family Support",
-    image: "/images/package.jpg",
+    image: "/images/service-family-support.png",
     description: "Practical and considerate assistance for families who need an extra pair of hands when supporting elderly parents and loved ones with everyday responsibilities.",
     inclusions: ["Transport to hospital appointments.", "Transport to clinic appointments.", "Accompaniment to agreed appointments.", "Prescription collections with appropriate authorisation.", "Assistance with appointment-related errands.", "Practical support for elderly parents whose children or family members live elsewhere.", "Agreed family outings and everyday transport assistance."],
   },
   {
     tag: "Personal",
     title: "Personal Assistance",
-    image: "/images/grocery.jpg",
+    image: "/images/service-personal-assistance.png",
     description: "Flexible everyday assistance for individuals who need help managing personal errands, shopping and small but important responsibilities.",
     inclusions: ["Grocery shopping.", "Personal shopping.", "Dry-cleaning collections and drop-offs.", "Shopping for household and personal essentials.", "Collection and delivery of agreed items.", "Prescription collections with appropriate authorisation.", "Other agreed everyday errands."],
   },
 ] as const;
 
 export default function Services({
-  bookHref = "/contact",
-  howHref = "/#services",
+  bookHref = "/contact#enquiry",
 }: {
   bookHref?: string;
-  howHref?: string;
 }) {
   const [flippedCards, setFlippedCards] = useState<number[]>([]);
 
@@ -81,15 +79,22 @@ export default function Services({
           <svg className="sv-slash" viewBox="0 0 420 22" aria-hidden="true">
             <path d="M4 18C120 6 280 2 416 12" />
           </svg>
-          <p className="sv-tag">Thoughtful support for everyday life.</p>
+          <p className="sv-tag">Everyday Help, Where You Need It.</p>
           <p>
-            Practical help for busy families, from school runs and travel to home
-            and hosting. <strong>The Daily Assist is here to make everyday life easier</strong>,
-            delivered with care.
+            Practical assistance for school runs, work and airport transport,
+            household tasks, personal errands, family support and hosting.
+            Explore our services and find the support that makes your daily
+            responsibilities easier.
           </p>
           <div className="sv-actions">
             <a className="sv-btn" href={bookHref}>Book Your Package</a>
-            <a href={howHref}>How It Works</a>
+            <a
+              href="https://wa.me/260967387192"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp Us
+            </a>
           </div>
         </div>
         <svg className="sv-wave" viewBox="0 0 2048 250" preserveAspectRatio="none" aria-hidden="true">
@@ -115,7 +120,7 @@ export default function Services({
                       setFlippedCards((cards) => [...cards, i]);
                     }}
                   >
-                    Learn more →
+                    Learn more
                   </button>
                 </div>
                 <div className="tda-face tda-back" aria-hidden={!flippedCards.includes(i)} inert={!flippedCards.includes(i)}>
@@ -179,7 +184,7 @@ export default function Services({
           </p>
           <a
             className="tda-cta__button"
-            href="https://wa.me/260967387192?text=Hello%20The%20Daily%20Assist%2C%20I%20would%20like%20help%20with..."
+            href="https://wa.me/260967387192"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -187,7 +192,7 @@ export default function Services({
               <path d="M3 21l1.7-5A9 9 0 1 1 8 19.3L3 21Z" />
               <path d="M9 8c-1 3 4 8 7 7l.5-1.5-2.5-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2Z" />
             </svg>
-            Chat on WhatsApp <span aria-hidden="true">→</span>
+            Chat on WhatsApp
           </a>
         </div>
       </section>

@@ -1,6 +1,3 @@
-"use client";
-
-import type { MouseEvent } from "react";
 import "./ContactHero.css";
 
 type ContactHeroProps = {
@@ -10,16 +7,6 @@ type ContactHeroProps = {
 export default function ContactHero({
   imageSrc = "/images/contact-hero.jpg",
 }: ContactHeroProps) {
-  function scrollToForm(event: MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault();
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    document
-      .getElementById("enquiry")
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-  }
-
   return (
     <section className="contact-hero">
       <img
@@ -52,10 +39,11 @@ export default function ContactHero({
         </p>
         <a
           className="contact-hero__btn"
-          href="#enquiry"
-          onClick={scrollToForm}
+          href="https://wa.me/260967387192"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          Send an Enquiry
+          WhatsApp Us
         </a>
       </div>
 
