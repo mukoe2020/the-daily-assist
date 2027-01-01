@@ -56,26 +56,27 @@ export default function ContactPage() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    formData.set("_subject", "Contact enquiry from The Daily Assist");
+
+    // Spam trap: real visitors never fill this hidden field
+    if (formData.get("_honey")) return;
+    formData.delete("_honey");
+
+    formData.set("access_key", "2845f1bc-a50b-469c-a57e-48856c07c37d");
+    formData.set("subject", "Contact enquiry from The Daily Assist");
     setStatus("Sending your enquiry…");
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/thedailyassist01@gmail.com",
-        {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: formData,
-        },
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
 
       const result = await response.json();
-      const submissionConfirmed =
-        result?.success === true || result?.success === "true";
 
-      if (!response.ok || !submissionConfirmed) {
+      if (!response.ok || !result.success) {
         throw new Error(
-          result?.message || `Form submission failed (${response.status})`,
+          result.message || `Form submission failed (${response.status})`,
         );
       }
 
@@ -95,8 +96,6 @@ export default function ContactPage() {
         <div id="enquiry" className="cp-grid">
           <form
             className="cp-form"
-            action="https://formsubmit.co/thedailyassist01@gmail.com"
-            method="POST"
             onSubmit={handleSubmit}
           >
             <input
