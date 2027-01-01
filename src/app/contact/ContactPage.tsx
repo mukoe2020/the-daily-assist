@@ -70,8 +70,10 @@ export default function ContactPage() {
       );
 
       const result = await response.json();
+      const submissionConfirmed =
+        result?.success === true || result?.success === "true";
 
-      if (!response.ok || result?.success !== true) {
+      if (!response.ok || !submissionConfirmed) {
         throw new Error(
           result?.message || `Form submission failed (${response.status})`,
         );
