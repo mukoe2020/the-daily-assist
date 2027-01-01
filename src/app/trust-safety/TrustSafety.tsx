@@ -65,14 +65,13 @@ export default function TrustSafety({
               <a href={formUrl} download>Indemnity Form</a>
             </h2>
             <p>
-              Please download, complete and sign before your first booking. Send
-              the signed copy back to us on WhatsApp.
+              Please download, complete and sign before your first booking. Send the signed copy back to us by email or on WhatsApp.
             </p>
             <p className="ts-actions">
               <a className="ts-btn" href={formUrl} download>Download Indemnity Form</a>
               <a
                 className="ts-outline"
-                href="mailto:thedailyassist01@gmail.com?subject=Completed%20Indemnity%20Form"
+                href="mailto:thedailyassist01@gmail.com?subject=Completed%20Indemnity%20Form&body=Hi%2C%20I%20have%20attached%20my%20signed%20indemnity%20form."
               >
                 Email us your completed form
               </a>
@@ -84,6 +83,9 @@ export default function TrustSafety({
               >
                 Send on WhatsApp
               </a>
+            </p>
+            <p className="ts-email-fallback">
+              Or email your signed form to thedailyassist01@gmail.com
             </p>
           </div>
         </div>

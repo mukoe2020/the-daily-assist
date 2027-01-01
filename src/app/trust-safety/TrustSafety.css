@@ -269,6 +269,12 @@
   margin-top: 20px;
 }
 
+.ts-form .ts-email-fallback {
+  margin: 12px auto 0;
+  color: #F3F0E8;
+  font-size: 0.85rem;
+}
+
 .ts-form .ts-btn,
 .ts-form .ts-outline {
   padding: 12px 24px;
