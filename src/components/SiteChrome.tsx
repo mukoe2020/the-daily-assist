@@ -197,7 +197,12 @@ export function Footer() {
         <span>© <CurrentYear /> The Daily Assist. All rights reserved.</span>
         <span className="text-ivory/50">
           Designed &amp; developed by{" "}
-          <a href="mailto:mukondamemory19@gmail.com" className="developer-credit-link">
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=yourname@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="developer-credit-link"
+          >
             Memory
           </a>
           .
