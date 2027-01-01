@@ -61,7 +61,7 @@ export default function ContactPage() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/thedailyassist01@gmail.com",
+        "https://formsubmit.co/ajax/thedailyassist01@gmail.com",
         {
           method: "POST",
           headers: { Accept: "application/json" },
@@ -69,13 +69,18 @@ export default function ContactPage() {
         },
       );
 
-      if (!response.ok) {
-        throw new Error("Form submission failed");
+      const result = await response.json();
+
+      if (!response.ok || result?.success !== true) {
+        throw new Error(
+          result?.message || `Form submission failed (${response.status})`,
+        );
       }
 
       form.reset();
       setStatus("Thank you. Your enquiry has been sent successfully.");
-    } catch {
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
       setStatus(
         "We couldn’t send your enquiry. Please try again or email thedailyassist01@gmail.com.",
       );
@@ -92,6 +97,15 @@ export default function ContactPage() {
             method="POST"
             onSubmit={handleSubmit}
           >
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: "none" }}
+            />
+
             <h2>We’d love to hear from you.</h2>
             <p className="cp-intro">
               Tell us a little about the assistance you&apos;re looking for, and
