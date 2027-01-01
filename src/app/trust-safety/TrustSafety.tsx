@@ -71,7 +71,9 @@ export default function TrustSafety({
               <a className="ts-btn" href={formUrl} download>Download Indemnity Form</a>
               <a
                 className="ts-outline"
-                href="mailto:thedailyassist01@gmail.com?subject=Completed%20Indemnity%20Form&body=Hi%2C%20I%20have%20attached%20my%20signed%20indemnity%20form."
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=thedailyassist01@gmail.com&su=Completed%20Indemnity%20Form&body=Hi%2C%20I%20have%20attached%20my%20signed%20indemnity%20form."
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Email us your completed form
               </a>
