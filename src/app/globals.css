@@ -1036,6 +1036,25 @@ button {
   padding: 56px 32px 24px;
 }
 
+.developer-credit-link {
+  color: #9ecbff;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.developer-credit-link:hover {
+  color: #c4ddff;
+  opacity: 0.9;
+}
+
+.developer-credit-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #c4ddff;
+  outline-offset: 2px;
+}
+
 .footer-logo {
   width: max-content;
   max-width: 100%;

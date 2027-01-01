@@ -197,7 +197,7 @@ export function Footer() {
         <span>© <CurrentYear /> The Daily Assist. All rights reserved.</span>
         <span className="text-ivory/50">
           Designed &amp; developed by{" "}
-          <a href="mailto:memoemukoe@gmail.com" className="transition-colors hover:text-ivory">
+          <a href="mailto:mukondamemory19@gmail.com" className="developer-credit-link">
             Memory
           </a>
           .
