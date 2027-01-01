@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CurrentYear } from "./CurrentYear";
 
 function BrandLockup({ placement }: { placement: "header" | "footer" }) {
   return (
@@ -192,8 +193,15 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 max-w-6xl border-t border-ivory/20 pt-6 text-center text-xs text-ivory/60">
-        © 2026 The Daily Assist. All rights reserved.
+      <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center gap-1 border-t border-ivory/20 pt-6 text-center text-xs text-ivory/60 md:flex-row md:justify-center md:gap-4">
+        <span>© <CurrentYear /> The Daily Assist. All rights reserved.</span>
+        <span className="text-ivory/50">
+          Designed &amp; developed by{" "}
+          <a href="mailto:memoemukoe@gmail.com" className="transition-colors hover:text-ivory">
+            Memory
+          </a>
+          .
+        </span>
       </div>
     </footer>
   );
