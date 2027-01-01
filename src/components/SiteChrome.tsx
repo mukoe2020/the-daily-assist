@@ -77,8 +77,8 @@ export function Navbar({ activePage }: { activePage: ActivePage }) {
 export function Footer() {
   return (
     <footer id="contact" className="footer">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 md:grid-cols-4">
-        <div className="text-left">
+      <div className="footer-grid mx-auto">
+        <div className="footer-brand text-left">
           <BrandLockup placement="footer" />
 
           <p className="mt-4 max-w-[220px] text-xs leading-5 text-ivory/85">
@@ -136,25 +136,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
+        <div className="footer-explore">
           <h3 className="mb-5 text-lg font-semibold">Explore</h3>
           <ul className="space-y-3 text-sm text-ivory/70">
             <li><Link href="/" className="hover:text-ivory">Home</Link></li>
-            <li><Link href="/#services" className="hover:text-ivory">Our Services</Link></li>
+            <li><Link href="/services" className="hover:text-ivory">Our Services</Link></li>
             <li><Link href="/about-us" className="hover:text-ivory">About Us</Link></li>
           </ul>
         </div>
 
-        <div>
+        <div className="footer-support">
           <h3 className="mb-5 text-lg font-semibold">Support</h3>
           <ul className="space-y-3 text-sm text-ivory/70">
-            <li><Link href="/#contact" className="hover:text-ivory">Trust &amp; Safety</Link></li>
-            <li><Link href="/#services" className="hover:text-ivory">How It Works</Link></li>
-            <li><Link href="/contact#enquiry" className="hover:text-ivory">Contact &amp; Book</Link></li>
+            <li><Link href="/trust-safety" className="hover:text-ivory">Trust &amp; Safety</Link></li>
+            <li><Link href="/how-it-works" className="hover:text-ivory">How It Works</Link></li>
+            <li><Link href="/contact" className="hover:text-ivory">Contact &amp; Book</Link></li>
           </ul>
         </div>
 
-        <div>
+        <div className="footer-ready">
           <h3 className="mb-4 text-[32px] leading-[1.1] font-bold">
             <span className="block text-ivory">Ready for a</span>
             <span className="block italic" style={{ color: "var(--terracotta)" }}>

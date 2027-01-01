@@ -17,7 +17,9 @@ export default function TrustSafety({
   return (
     <div className="ts">
       <section className="ts-hero">
-        <img src="/images/safety-hero.jpg" alt="A smiling driver in a yellow jersey behind the wheel" />
+        <div className="ts-photo-wrap">
+          <img src="/images/safety-hero.jpg" alt="A smiling driver in a yellow jersey behind the wheel" />
+        </div>
         <div>
           <h1>Trust &amp; <em>Safety</em></h1>
           <svg className="ts-slash" viewBox="0 0 420 22" aria-hidden="true">

@@ -64,7 +64,11 @@
   color: #F3F0E8;
 }
 
-.ts-hero > img {
+.ts-photo-wrap {
+  display: contents;
+}
+
+.ts-hero > .ts-photo-wrap img {
   position: absolute;
   top: 0;
   right: 0;
@@ -300,6 +304,38 @@
 }
 
 
+@media (max-width: 600px) {
+  .ts-hero {
+    min-height: 0;
+  }
+
+  .ts-hero > .ts-photo-wrap {
+    position: relative;
+    display: block;
+    order: 1;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ts-hero > .ts-photo-wrap img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-position: top center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .ts-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+  }
+}
+
 @media (max-width: 640px) {
   .ts-hero {
     display: flex;
@@ -309,15 +345,6 @@
   .ts-hero > div {
     margin: 0;
     padding: 40px 24px 24px;
-  }
-
-  .ts-hero > img {
-    position: relative;
-    order: 1;
-    width: 100%;
-    height: 320px;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 
   .ts ul {
